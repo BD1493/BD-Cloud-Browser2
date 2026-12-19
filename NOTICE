@@ -1,0 +1,22 @@
+BD-Cloud-Browser bundles third-party filter lists and libraries.
+
+FILTER LISTS
+  EasyList, EasyPrivacy            GPLv3 / CC BY-SA 3.0    https://easylist.to
+  uBlock Origin filter sets        GPLv3                   https://github.com/uBlockOrigin/uAssets
+  AdGuard Base, AdGuard Tracking   GPLv3                   https://github.com/AdguardTeam/AdguardFilters
+  Peter Lowe's Ad and tracking     free, attribution req.  https://pgl.yoyo.org/adservers/
+  OISD Small                       CC BY-SA 4.0            https://oisd.nl
+
+  adblock/rules.json is a derived work of the above and is distributed under the
+  same terms. Modifications are mechanical: comments, unsupported options and
+  unsupported cosmetic syntax are stripped; rules are deduplicated and re-sorted.
+
+LIBRARIES
+  Scramjet                 AGPL-3.0             https://github.com/MercuryWorkshop/scramjet
+  scramjet-controller      AGPL-3.0             https://github.com/MercuryWorkshop/scramjet
+  proxy-transports         AGPL-3.0             https://github.com/MercuryWorkshop/proxy-transports
+  libcurl.js               LGPL-3.0-or-later    https://github.com/ading2210/libcurl.js
+  coi-serviceworker        MIT                  https://github.com/guoyunhe/coi-serviceworker
+
+libcurl.js is LGPL: it is bundled unmodified as libcurl/index.js and
+libcurl/libcurl.wasm. Exact pinned versions are recorded in ./VERSIONS.

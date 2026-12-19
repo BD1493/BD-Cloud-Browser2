@@ -1,0 +1,11 @@
+{
+  "always": [
+    "challenges.cloudflare.com",
+    "hcaptcha.com",
+    "recaptcha.net",
+    "googlevideo.com",
+    "ytimg.com",
+    "gstatic.com",
+    "accounts.google.com"
+  ]
+}

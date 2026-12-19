@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Tab</title>
+<link rel="icon" href="./icons/favicon.svg">
+<link rel="stylesheet" href="./js/ui/styles/shell.css">
+<link rel="stylesheet" href="./js/ui/styles/cloak.css">
+<script src="./scramjet/scramjet.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="diag" hidden></div>
+  <header id="chrome">
+    <div id="tabstrip">
+      <div id="tabs" role="tablist"></div>
+      <button id="newtab" class="chrome-btn" title="New tab">+</button>
+    </div>
+    <div id="toolbar">
+      <button id="back" class="chrome-btn" title="Back">&#8249;</button>
+      <button id="fwd" class="chrome-btn" title="Forward">&#8250;</button>
+      <button id="reload" class="chrome-btn" title="Reload">&#8635;</button>
+      <form id="omni-form" autocomplete="off">
+        <input id="omni" type="text" spellcheck="false" placeholder="Search DuckDuckGo or enter address" aria-label="Address">
+      </form>
+      <button id="bm-add" class="chrome-btn" title="Bookmark">&#9734;</button>
+      <button id="find-btn" class="chrome-btn" title="Find">&#9906;</button>
+      <button id="games-btn" class="chrome-btn" title="Games">&#127918;</button>
+      <button id="theme-btn" class="chrome-btn" title="Theme">&#9790;</button>
+      <button id="fullscreen" class="chrome-btn" title="Fullscreen">&#9974;</button>
+      <button id="settings-btn" class="chrome-btn" title="Settings">&#9881;</button>
+    </div>
+    <div id="bookmarks"></div>
+  </header>
+
+  <main id="viewport"></main>
+
+  <div id="findbar" hidden>
+    <input id="find-input" type="text" placeholder="Find in page">
+    <span id="find-count">0/0</span>
+    <button id="find-prev" class="chrome-btn">&#8249;</button>
+    <button id="find-next" class="chrome-btn">&#8250;</button>
+    <button id="find-close" class="chrome-btn">&times;</button>
+  </div>
+
+  <aside id="settings" hidden></aside>
+  <div id="toast" hidden></div>
+</div>
+<noscript><p style="padding:16px">JavaScript is required.</p></noscript>
+<script src="./coi-serviceworker.js"></script>
+<script type="module" src="./js/boot.js"></script>
+</body>
+</html>

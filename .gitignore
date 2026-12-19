@@ -1,0 +1,4 @@
+node_modules/
+.vendor-tmp/
+*.tgz
+.DS_Store

@@ -1,0 +1,6 @@
+{
+  "games": [
+    { "title": "Game One", "file": "games/game1.html", "icon": "🎮" },
+    { "title": "Game Two", "file": "games/game2.html", "icon": "🕹️" }
+  ]
+}
