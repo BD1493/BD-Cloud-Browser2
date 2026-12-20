@@ -13,6 +13,7 @@ import { initFullscreen } from "./core/fullscreen.js";
 import { initBookmarks } from "./core/bookmarks.js";
 import { initAdblockClient } from "./core/adblock-client.js";
 import { toast } from "./ui/toast.js";
+import { NullTransport } from "./core/transport.js";
 
 const viewport = document.getElementById("viewport");
 
@@ -35,7 +36,7 @@ document.getElementById("newtab").onclick = () => tabs.new({ activate: true });
 document.getElementById("games-btn").onclick = () => tabs.new({ activate: true });
 
 if (!window.crossOriginIsolated) {
-  diag("Not cross-origin isolated — libcurl.wasm needs COOP/COEP, so proxying will fail. Use wrangler or serve.json.");
+  diag("Not cross-origin isolated — waiting for coi-serviceworker reload (libcurl.wasm needs COOP/COEP).");
 }
 
 (async () => {
@@ -52,8 +53,8 @@ if (!window.crossOriginIsolated) {
     const conn = await connectWisp();
     transport = conn.transport;
     toast(`Transport: ${conn.entry.label}`);
-  } catch {
-    diag("No WISP server reachable — open settings and add one.");
+  } catch (e) {
+    diag(`WISP/Transport failed: ${e.message}`);
   }
 
   try {

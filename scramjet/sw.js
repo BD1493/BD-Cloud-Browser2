@@ -1,15 +1,9 @@
-try {
-  importScripts("../scramjet/scramjet.js");
-} catch (e) {
-  console.warn("scramjet.js not loaded in SW:", e);
-}
-
 importScripts("../controller/controller.sw.js");
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
-const PREFIX = "/scramjet/";
+const PREFIX = new URL("./", self.location.href).pathname;
 let rules = { hosts: new Set(), allow: new Set(), regex: [] };
 let enabled = true;
 
@@ -35,9 +29,12 @@ self.addEventListener("message", (e) => {
 function inner(url) {
   const path = new URL(url).pathname;
   if (!path.startsWith(PREFIX)) return url;
-  const parts = path.split("/");
-  const tail = parts.slice(4).join("/");
-  try { return decodeURIComponent(tail); } catch { return tail; }
+  const tail = path.slice(PREFIX.length);
+  try {
+    return decodeURIComponent(tail);
+  } catch {
+    return tail;
+  }
 }
 
 function isBlocked(url) {
@@ -45,7 +42,11 @@ function isBlocked(url) {
   const target = inner(url);
   if (!/^https?:/i.test(target)) return false;
   let host;
-  try { host = new URL(target).hostname.toLowerCase(); } catch { return false; }
+  try {
+    host = new URL(target).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
 
   for (let h = host; h.includes("."); h = h.slice(h.indexOf(".") + 1)) {
     if (rules.allow.has(h)) return false;
